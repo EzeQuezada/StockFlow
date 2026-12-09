@@ -6,6 +6,17 @@ StockFlow es una aplicación web full stack diseñada para digitalizar y central
 
 El proyecto busca reducir errores de registro, mejorar la disponibilidad de información y facilitar la toma de decisiones mediante una arquitectura modular y mantenible.
 
+## Live Demo
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-StockFlow-238636?style=for-the-badge&logo=github)](https://ezequezada.github.io/StockFlow/)
+
+### Demo Credentials
+
+- Email: `demo@stockflow.local`
+- Password: `Demo1234!`
+
+La demostración utiliza datos ficticios y almacenamiento local.
+
 ## Funcionalidades
 
 - Dashboard con indicadores operativos y alertas de stock mínimo.
