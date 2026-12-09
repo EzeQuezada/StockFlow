@@ -1,0 +1,12 @@
+export type Role = 'ADMIN' | 'OPERATOR';
+export type User = {id:string; name:string; email:string; role:Role};
+export type Session = {user:User; token:string};
+export type Category = {id:string; name:string};
+export type Supplier = {id:string; name:string; phone:string; rnc:string};
+export type Product = {id:string; sku:string; name:string; brand:string; categoryId:string; supplierId:string|null; unit:string; location:string; costCents:number; minStock:number; stock:number; active:boolean};
+export type ProductInput = Omit<Product,'id'|'stock'>;
+export type MovementType = 'IN'|'OUT'|'ADJUST';
+export type MovementInput = {productId:string; type:MovementType; quantity:number; expectedStock:number; reason:string; reference:string; destination:string};
+export type Movement = Omit<MovementInput,'expectedStock'> & {id:string; delta:number; before:number; after:number; actor:string; createdAt:string};
+export type Reason = {id:string; name:string; type:MovementType};
+export type Snapshot = {products:Product[]; categories:Category[]; suppliers:Supplier[]; movements:Movement[]; reasons:Reason[]; users:User[]};
