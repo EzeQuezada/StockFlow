@@ -1,69 +1,150 @@
-# StockFlow Industrial | MVP 0.1
+# StockFlow Industrial
 
-Prototipo personal de inventario industrial para entrevista técnica. Todos los datos incluidos son ficticios. No es un sistema autorizado ni implementado en Contec Solutions.
+**Inventory & Business Management System**
 
-## Opción A — Demostración inmediata
+StockFlow es una aplicación web full stack diseñada para digitalizar y centralizar la gestión de inventarios en almacenes, ferreterías, distribuidoras y empresas industriales. Permite controlar existencias, registrar movimientos de mercancía, consultar indicadores operativos y mantener la trazabilidad de las operaciones.
 
-1. Extrae el ZIP completo (o descarga el archivo `demo.html` por separado).
-2. Abre `demo.html` con Chrome o Edge. No requiere npm, Node, internet ni PostgreSQL. Si el navegador impide el almacenamiento local bajo `file://`, utiliza la opción de servidor estático abajo.
-3. Inicia sesión con `demo@stockflow.local` / `Demo1234!` (Administrador) o `operador@stockflow.local` / `Demo1234!` (Operador). Son credenciales ficticias.
-4. En Administración > Restablecer demo, puedes limpiar las modificaciones locales antes de presentar.
+El proyecto busca reducir errores de registro, mejorar la disponibilidad de información y facilitar la toma de decisiones mediante una arquitectura modular y mantenible.
 
-Esta versión autónoma es HTML/CSS/JavaScript; reutiliza las reglas y servicio de datos locales TypeScript transpilados. No es la aplicación React compilada, no se conecta al backend y no representa seguridad real. Guarda datos ficticios en el almacenamiento local de ese navegador; su disponibilidad depende del navegador. Usa únicamente información de prueba.
+## Funcionalidades
 
-Si abrir el archivo directamente no funciona y tienes Python instalado, desde la raíz del proyecto ejecuta `python -m http.server 8080 --bind 127.0.0.1` y abre `http://127.0.0.1:8080/demo.html`.
+- Dashboard con indicadores operativos y alertas de stock mínimo.
+- Gestión de productos, categorías y proveedores.
+- Registro de entradas, salidas y ajustes de inventario.
+- Validación de existencias disponibles y códigos SKU únicos.
+- Historial de movimientos y Kardex de productos.
+- Reportes de inventario y exportación CSV compatible con Excel.
+- Autenticación y control de acceso por roles.
+- Modo de demostración con datos ficticios y persistencia local.
 
-## Opción B — Aplicación React con datos locales (preferible para enseñar código)
+## Tecnologías
 
-Requisito: Node.js 22 LTS (22.12+ recomendado), npm y acceso al registro npm.
+| Área | Tecnologías |
+| --- | --- |
+| Frontend | React, TypeScript, Vite |
+| Interfaz | Tailwind CSS, CSS, Lucide React |
+| Navegación | React Router |
+| Gestión de estado | Zustand, TanStack Query |
+| Backend | NestJS, TypeScript, REST API |
+| Base de datos | PostgreSQL |
+| ORM | Prisma |
+| Autenticación | JWT, bcryptjs |
+| Validación | Zod |
+| Infraestructura | Docker Compose |
+| CI/CD | Azure Pipelines (configuración inicial) |
 
-En PowerShell, desde la raíz del proyecto:
+## Arquitectura
 
-```powershell
+StockFlow utiliza una arquitectura de monolito modular con separación entre la interfaz de usuario, la API REST y la persistencia de datos.
+
+```text
+React + TypeScript
+        |
+     REST API
+        |
+      NestJS
+        |
+      Prisma
+        |
+    PostgreSQL
+```
+
+En modo demostración, el frontend utiliza almacenamiento local del navegador en lugar de la API.
+
+## Demostración
+
+### Demo autónoma
+
+Clona el repositorio o descarga su código fuente y abre `demo.html` en Chrome o Edge. Esta demo utiliza HTML, CSS y JavaScript y no requiere instalar dependencias ni configurar una base de datos.
+
+Si el navegador restringe el almacenamiento local al abrir archivos directamente, ejecuta desde la raíz del proyecto (requiere Python):
+
+```bash
+python -m http.server 8080 --bind 127.0.0.1
+```
+
+Abre [http://127.0.0.1:8080/demo.html](http://127.0.0.1:8080/demo.html).
+
+### Credenciales de demostración
+
+| Rol | Correo | Contraseña |
+| --- | --- | --- |
+| Administrador | demo@stockflow.local | Demo1234! |
+| Operador | operador@stockflow.local | Demo1234! |
+
+Estas credenciales son ficticias y están destinadas exclusivamente al modo de demostración. La autenticación local no constituye un mecanismo de seguridad para producción.
+
+### Flujo de uso
+
+1. Inicia sesión y consulta el dashboard.
+2. Registra o consulta un producto desde el catálogo.
+3. Registra una entrada de mercancía y verifica el stock actualizado.
+4. Registra una salida y consulta su historial.
+5. Revisa el Kardex y exporta un reporte CSV.
+
+## Instalación local
+
+### Requisitos
+
+- Node.js 22 (22.12 o superior dentro de la rama 22) y npm.
+- Git.
+- PostgreSQL o Docker Desktop para ejecutar el backend.
+
+### Clonar el repositorio
+
+```bash
+git clone https://github.com/EzeQuezada/StockFlow.git
+cd StockFlow
+```
+
+### Ejecutar el frontend en modo demo
+
+Desde la raíz del proyecto:
+
+```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Abre http://127.0.0.1:5173 (o el puerto que muestre Vite). No copies `.env.example` para este modo. El servicio usa `localStorage` si no existe `VITE_API_URL`. Las credenciales de la demo son las de la opción A. Los datos de ambas demos pueden quedar separados por origen del navegador.
+Abre [http://127.0.0.1:5173](http://127.0.0.1:5173) o la dirección indicada por Vite. Para este modo, no configures `VITE_API_URL`.
 
-Para compilar: `npm run build` dentro de `frontend`. Para ejecutar las pruebas de lógica desde la raíz: `node tests/verify.cjs` (requiere haber instalado las dependencias del frontend).
+### Ejecutar la aplicación full stack
 
-## Opción C — Aplicación full stack con PostgreSQL
+**1. Base de datos**
 
-Requisitos: Node.js, npm y PostgreSQL 16 local o Docker Desktop. Necesita dos terminales (más Docker si corresponde).
+Desde la raíz del proyecto:
 
-### 1. Base de datos
-
-Desde la raíz:
-
-```powershell
+```bash
 docker compose up -d postgres
 ```
 
-Alternativa: crear una base `stockflow` en tu PostgreSQL existente y adaptar `DATABASE_URL` a sus credenciales. El contenedor usa el puerto 5432; si ya tienes ese puerto ocupado, cambia el puerto publicado o utiliza tu instalación existente. No conectes este prototipo a una base de datos real de empresa.
+También puedes utilizar una instalación local de PostgreSQL y configurar la conexión correspondiente.
 
-### 2. Backend (terminal 1)
+**2. Backend**
+
+En una terminal PowerShell, desde la raíz:
 
 ```powershell
 cd backend
 Copy-Item .env.example .env
-node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
+npm install
 ```
 
-Abre `backend/.env` en VS Code y sustituye `JWT_SECRET` por el valor aleatorio generado. Confirma `DATABASE_URL` y `DEMO_PASSWORD`. Si utilizas Docker con la configuración entregada, la URL ya coincide.
+Configura `DATABASE_URL`, `JWT_SECRET` (un secreto aleatorio propio), `DEMO_PASSWORD` y `FRONTEND_ORIGIN` en `backend/.env` antes de continuar.
 
-```powershell
-npm install
+```bash
 npm run db:generate
 npm run db:push
 npm run db:seed
 npm run dev
 ```
 
-La API escuchará en `http://127.0.0.1:3000/api`. No tiene una página HTML raíz. `db push` está reservado a esta base de desarrollo; no se proporcionan migraciones versionadas.
+API: `http://127.0.0.1:3000/api`.
 
-### 3. Frontend (terminal 2, desde la raíz)
+**3. Frontend**
+
+En otra terminal PowerShell, desde la raíz:
 
 ```powershell
 cd frontend
@@ -72,40 +153,47 @@ npm install
 npm run dev
 ```
 
-Abre `http://127.0.0.1:5173`. Entra con `demo@stockflow.local` y la contraseña configurada en `DEMO_PASSWORD` durante la primera siembra. Si la API no está disponible, muestra error: nunca cambia silenciosamente a modo demo. Si ya existía un usuario, el seed no reemplaza su contraseña. Para volver al modo demo, elimina `frontend/.env` (o comenta `VITE_API_URL`) y reinicia Vite.
+Verifica que `VITE_API_URL` apunte a la API. Accede con `demo@stockflow.local` y la contraseña que configuraste en `DEMO_PASSWORD` durante la siembra inicial.
 
-Si el puerto del frontend cambia, adapta `FRONTEND_ORIGIN` en el backend. La autenticación y las escrituras reales ocurren en PostgreSQL. Para esta versión, la API se enlaza a loopback.
+Utiliza una base de datos de desarrollo y no publiques archivos `.env` ni secretos reales.
 
-## Flujo para demostrar en la entrevista
+## Compilación y pruebas
 
-- Dashboard: 5 productos ficticios, 2 alertas de stock bajo.
-- Productos: muestra cemento gris (185 sacos), filtro hidráulico (3 unidades) y su proveedor. Registra un producto nuevo con SKU único; stock inicial 0.
-- Movimientos: registra entrada de 100 sacos de cemento (185 → 285). Luego salida de 25 (285 → 260) a Mantenimiento, con motivo y referencia. Intenta salida de 300: debe rechazarse sin modificar historial ni stock. Ajusta el conteo físico a 250: variación -10.
-- Reportes > Kardex: filtra cemento y muestra antes, después, variación, referencia, destino y responsable. Exporta CSV compatible con Excel.
-- Explica que conoces el flujo operativo y que construir o implementar un ERP requiere descubrir sus procesos reales antes de tomar decisiones.
+Desde `frontend/`:
 
-## Archivos y arquitectura
-
+```bash
+npm run build
+npm run preview
 ```
+
+Pruebas de lógica de negocio, desde la raíz (requieren las dependencias del frontend):
+
+```bash
+node tests/verify.cjs
+```
+
+La compilación completa y las pruebas de integración se encuentran pendientes de validación.
+
+## Estructura del proyecto
+
+```text
 StockFlow/
-  frontend/            React, TypeScript, Vite, Tailwind, React Router,
-                       Zustand, TanStack Query, Zod
-  backend/             NestJS, Prisma 6, PostgreSQL, JWT, bcryptjs
-  backend/prisma/      Modelo y datos iniciales
-  docs/                Requerimientos y decisiones técnicas
-  tests/               Pruebas de dominio y generador de demo autónoma
-  demo.html            Demostración sin dependencias
-  compose.yaml         PostgreSQL de desarrollo
-  azure-pipelines.yml  CI propuesta, no ejecutada
+├── frontend/              # Aplicación React
+├── backend/               # API NestJS y Prisma
+├── docs/                  # Documentación técnica
+├── tests/                 # Pruebas de lógica de negocio
+├── demo.html              # Demostración autónoma
+├── compose.yaml           # Base de datos de desarrollo
+├── azure-pipelines.yml    # Configuración inicial de CI/CD
+└── README.md
 ```
 
-## Estado de verificación y límites
+## Estado del proyecto
 
-- 25 archivos TypeScript revisados mediante transpilación, sin diagnósticos de sintaxis. No equivale a verificación completa de tipos.
-- Pruebas puras de dominio y del servicio demo ejecutadas correctamente: entradas, salidas, ajustes, stock insuficiente, cantidades inválidas, SKU único, roles demo, stock inicial, cambio concurrente simulado, trazabilidad y reinicio.
-- Instalación npm bloqueada por DNS del entorno de desarrollo del asistente; no se ejecutaron `npm install`, builds, Prisma generate, PostgreSQL ni pruebas de integración. No hay package-lock generado; en tu equipo, guarda los lockfiles y posteriormente cambia la CI a `npm ci`.
-- El navegador de prueba del entorno bloqueó tanto la URL local como file:// por sus políticas; la demo HTML no fue validada visualmente ni con pruebas E2E. Verifica en tu propio Chrome/Edge antes de la entrevista.
-- Pendientes de producción: migraciones versionadas, pruebas integrales, permisos finos, seguridad de sesión, limitación de intentos, backups, auditoría extendida, idempotencia, paginación, cantidades fraccionarias, valoración contable, múltiples almacenes y gestión completa de usuarios.
-- El diseño conserva el sidebar original como inspiración; no se modificó el repositorio antiguo ni se creó un proyecto remoto. El stack de interfaz usa componentes propios, no la biblioteca shadcn/ui. La exportación es CSV, no XLSX nativo. Hay un proveedor principal por producto.
+MVP v0.1 en desarrollo. Los datos de ejemplo son ficticios. El proyecto está orientado a la demostración y validación de funcionalidades; todavía no está preparado para producción.
 
-**Documentación de revisión:** `docs/FASE-1.md` y `docs/DECISIONES-TECNICAS.md`.
+## Autor
+
+**Ezequiel Quezada** · Desarrollo de Software
+
+[Perfil de GitHub](https://github.com/EzeQuezada)
