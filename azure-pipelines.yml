@@ -1,0 +1,24 @@
+# CI de compilación; sin despliegue ni conexión a PostgreSQL.
+trigger:
+  branches:
+    include:
+      - main
+      - master
+      - develop
+pool:
+  vmImage: ubuntu-latest
+steps:
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '22.x'
+    displayName: Node.js 22
+  - script: npm install && npm run build
+    workingDirectory: frontend
+    displayName: Compilar frontend
+  - script: node tests/verify.cjs
+    displayName: Probar reglas y datos demo
+  - script: npm install && npm run db:generate && npm run build
+    workingDirectory: backend
+    displayName: Generar Prisma y compilar backend
+    env:
+      DATABASE_URL: postgresql://placeholder:placeholder@localhost:5432/stockflow
